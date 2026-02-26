@@ -1,0 +1,225 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      width: 340px;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #1a1a2e;
+      color: #e0e0e0;
+    }
+
+    h3 {
+      color: #00d9ff;
+      margin-bottom: 14px;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      color: #aaa;
+      margin-bottom: 4px;
+      margin-top: 12px;
+    }
+
+    select, input[type="text"] {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid #333;
+      border-radius: 6px;
+      background: #16213e;
+      color: #fff;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    select:focus, input[type="text"]:focus {
+      border-color: #00d9ff;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      margin-bottom: 14px;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: #00d9ff;
+    }
+
+    .checkbox-row label {
+      margin: 0;
+      font-size: 13px;
+      color: #ddd;
+      cursor: pointer;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #00d9ff;
+      color: #000;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 13px;
+      transition: background 0.2s;
+    }
+
+    button:hover {
+      background: #00b8d9;
+    }
+
+    .status {
+      margin-top: 12px;
+      padding: 9px;
+      border-radius: 6px;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .enabled {
+      background: #1b4332;
+      color: #95d5b2;
+    }
+
+    .disabled {
+      background: #3d1515;
+      color: #f8a0a0;
+    }
+
+    .info {
+      font-size: 11px;
+      color: #666;
+      margin-top: 12px;
+      line-height: 1.5;
+      border-top: 1px solid #2a2a3e;
+      padding-top: 10px;
+    }
+
+    .current-info {
+      margin-top: 12px;
+      padding: 8px;
+      background: #16213e;
+      border-radius: 6px;
+      font-size: 12px;
+      color: #888;
+    }
+
+    .current-info span {
+      color: #00d9ff;
+    }
+
+    optgroup {
+      color: #00d9ff;
+      font-style: normal;
+    }
+
+    optgroup option {
+      color: #ddd;
+    }
+  </style>
+</head>
+<body>
+  <h3>🌍 Timezone Spoofer</h3>
+
+  <div class="current-info">
+    Your real timezone: <span id="realTz"></span><br>
+    Current offset: <span id="realOffset"></span>
+  </div>
+
+  <label>Select Timezone:</label>
+  <select id="timezone">
+    <optgroup label="Americas">
+      <option value="Pacific/Honolulu">Hawaii (GMT-10)</option>
+      <option value="America/Anchorage">Alaska (GMT-9)</option>
+      <option value="America/Los_Angeles">Pacific Time (GMT-8)</option>
+      <option value="America/Denver">Mountain Time (GMT-7)</option>
+      <option value="America/Chicago">Central Time (GMT-6)</option>
+      <option value="America/New_York">Eastern Time (GMT-5)</option>
+      <option value="America/Halifax">Atlantic (GMT-4)</option>
+      <option value="America/Argentina/Buenos_Aires">Buenos Aires (GMT-3)</option>
+      <option value="America/Sao_Paulo">São Paulo (GMT-3)</option>
+      <option value="America/Mexico_City">Mexico City (GMT-6)</option>
+    </optgroup>
+    <optgroup label="Europe">
+      <option value="Atlantic/Reykjavik">Reykjavik (GMT+0)</option>
+      <option value="Europe/London">London (GMT+0/+1)</option>
+      <option value="Europe/Paris">Paris (GMT+1/+2)</option>
+      <option value="Europe/Berlin">Berlin (GMT+1/+2)</option>
+      <option value="Europe/Madrid">Madrid (GMT+1/+2)</option>
+      <option value="Europe/Rome">Rome (GMT+1/+2)</option>
+      <option value="Europe/Amsterdam">Amsterdam (GMT+1/+2)</option>
+      <option value="Europe/Helsinki">Helsinki (GMT+2/+3)</option>
+      <option value="Europe/Athens">Athens (GMT+2/+3)</option>
+      <option value="Europe/Bucharest">Bucharest (GMT+2/+3)</option>
+      <option value="Europe/Moscow">Moscow (GMT+3)</option>
+      <option value="Europe/Istanbul">Istanbul (GMT+3)</option>
+    </optgroup>
+    <optgroup label="Africa">
+      <option value="Africa/Lagos">Lagos (GMT+1)</option>
+      <option value="Africa/Cairo">Cairo (GMT+2)</option>
+      <option value="Africa/Johannesburg">Johannesburg (GMT+2)</option>
+      <option value="Africa/Nairobi">Nairobi (GMT+3)</option>
+    </optgroup>
+    <optgroup label="Asia">
+      <option value="Asia/Dubai">Dubai (GMT+4)</option>
+      <option value="Asia/Karachi">Karachi (GMT+5)</option>
+      <option value="Asia/Kolkata">India (GMT+5:30)</option>
+      <option value="Asia/Dhaka">Dhaka (GMT+6)</option>
+      <option value="Asia/Bangkok">Bangkok (GMT+7)</option>
+      <option value="Asia/Jakarta">Jakarta (GMT+7)</option>
+      <option value="Asia/Singapore">Singapore (GMT+8)</option>
+      <option value="Asia/Shanghai">Shanghai (GMT+8)</option>
+      <option value="Asia/Hong_Kong">Hong Kong (GMT+8)</option>
+      <option value="Asia/Seoul">Seoul (GMT+9)</option>
+      <option value="Asia/Tokyo">Tokyo (GMT+9)</option>
+    </optgroup>
+    <optgroup label="Oceania">
+      <option value="Australia/Perth">Perth (GMT+8)</option>
+      <option value="Australia/Adelaide">Adelaide (GMT+9:30/+10:30)</option>
+      <option value="Australia/Sydney">Sydney (GMT+10/+11)</option>
+      <option value="Pacific/Auckland">Auckland (GMT+12/+13)</option>
+      <option value="Pacific/Fiji">Fiji (GMT+12/+13)</option>
+    </optgroup>
+  </select>
+
+  <label>Or Custom IANA Timezone:</label>
+  <input type="text" id="customTz" placeholder="e.g. America/New_York">
+
+  <div class="checkbox-row">
+    <input type="checkbox" id="enabled" checked>
+    <label for="enabled">Enable Timezone Spoofing</label>
+  </div>
+
+  <button id="save">💾 Save & Apply</button>
+
+  <div id="status" class="status disabled">Not configured</div>
+
+  <div class="info">
+    ⚠️ Pages must be reloaded after changing settings.<br>
+    🔒 Match timezone to your VPN/proxy exit location.
+  </div>
+
+  <!-- popup.js is in same folder so just relative -->
+  <script src="popup.js"></script>
+</body>
+</html>

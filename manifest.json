@@ -1,0 +1,44 @@
+{
+  "manifest_version": 2,
+  "name": "Timezone Spoofer",
+  "version": "1.0",
+  "description": "Spoof browser timezone to match VPN/Proxy location",
+
+  "permissions": [
+    "storage",
+    "tabs",
+    "<all_urls>"
+  ],
+
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  },
+
+  "browser_action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": "icons/icon.svg",
+    "default_title": "Timezone Spoofer"
+  },
+
+  "background": {
+    "scripts": ["background.js"],
+    "persistent": false
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content-script.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "timezone-spoofer@example",
+      "strict_min_version": "78"
+    }
+  }
+}
